@@ -6100,3 +6100,10 @@ html[data-cl-layout="hero"] .mes_text.character-life-rendered:not([data-cl-indep
     #character-life-overlay .cl-bulk-controls [data-cl-bulk-cancel] { grid-column: 1 / -1; justify-content: center; }
 }
 #character-life-overlay .cl-manager-toolbar > .cl-search { box-sizing: border-box !important; min-width: 0 !important; }
+
+/* Slash layout: affiliation on its own row; gender, age, species share the next one */
+html[data-cl-layout="slash"] .mes_text.character-life-rendered:not([data-cl-independent]) .cl-chat-header .cl-chat-meta { flex-wrap: wrap !important; row-gap: 6px !important; }
+html[data-cl-layout="slash"] .mes_text.character-life-rendered:not([data-cl-independent]) .cl-chat-header .cl-chat-meta .cl-chat-affiliation:not(:empty) { flex: 0 0 100% !important; max-width: 100% !important; }
+
+/* Slash layout: same visible space above and below the name */
+html[data-cl-layout="slash"] .mes_text.character-life-rendered:not([data-cl-independent]) .cl-chat-header .cl-chat-identity .cl-chat-meta { margin-top: -0.5px !important; }
