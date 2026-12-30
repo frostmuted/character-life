@@ -6424,7 +6424,7 @@ Never infer gender identity or exact age from appearance alone. For a saved NPC,
                 }
             }
         }
-        function cl182ScheduleColors(delay = 0) { clearTimeout(cl182ColorTimer); cl182ColorTimer = setTimeout(() => requestAnimationFrame(() => cl182ApplyColors(document)), delay); }
+        function cl182ScheduleColors(delay = 0) { if (cl182ColorTimer) return; cl182ColorTimer = setTimeout(() => requestAnimationFrame(() => { cl182ColorTimer = null; cl182ApplyColors(document); }), Math.max(delay, 300)); }
         function cl182Registry() {
             const map = new Map();
             for (const scope of ['global','character','chat']) { if (scope !== 'global' && !cl182HasChat()) continue; for (const npc of cl182Library(scope)) { const view = globalThis.CharacterLifeNpcLifecycle?.forChat?.(npc, scope) || npc; const n = cl182Text(view?.name, '', 120); if (n) map.set(n.toLocaleLowerCase(), { ...view, __scope:scope }); } }
@@ -6489,7 +6489,7 @@ Never infer gender identity or exact age from appearance alone. For a saved NPC,
             const skillBadge = document.querySelector('#character-life-skill-settings .cl-skill-settings-heading > span'); if (skillBadge && skillBadge.textContent !== versionText) skillBadge.textContent = versionText;
         }
         let cl182UiPending = false;
-        function cl182QueueUi() { if (cl182UiPending) return; cl182UiPending = true; requestAnimationFrame(() => { cl182UiPending = false; cl182PatchUi(); }); }
+        function cl182QueueUi() { if (cl182UiPending) return; cl182UiPending = true; setTimeout(() => { cl182UiPending = false; cl182PatchUi(); }, 250); }
         function cl182BindEvents() {
             const c = cl182Ctx(); const s = c?.eventSource; const t = c?.eventTypes || {}; if (!s?.on) return;
             const seen = new Set();
@@ -8234,12 +8234,12 @@ Never infer gender identity or exact age from appearance alone. For a saved NPC,
         function cl183QueueUi() {
             if (cl183UiQueued) return;
             cl183UiQueued = true;
-            requestAnimationFrame(() => {
+            setTimeout(() => {
                 cl183UiQueued = false;
                 cl183EnsureSettings();
                 cl183EnsureBulkButton();
                 cl183RenderBulkUi();
-            });
+            }, 250);
         }
 
         function cl183Init() {
@@ -10172,8 +10172,8 @@ Never infer gender identity or exact age from appearance alone. For a saved NPC,
         }
 
         function scheduleRefresh(delay = 0) {
-            clearTimeout(refreshTimer);
-            refreshTimer = setTimeout(decorateAll, delay);
+            if (refreshTimer) return;
+            refreshTimer = setTimeout(() => { refreshTimer = null; decorateAll(); }, Math.max(delay, 250));
         }
 
                 function ownerOpen(name) {
@@ -11537,7 +11537,7 @@ Never infer gender identity or exact age from appearance alone. For a saved NPC,
 
         function scheduleRefresh(delay = 0) {
             if (refreshTimer) return;
-            refreshTimer = setTimeout(refresh, Math.max(delay, 100));
+            refreshTimer = setTimeout(refresh, Math.max(delay, 300));
         }
 
         function init() {
