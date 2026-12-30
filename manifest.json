@@ -4,7 +4,7 @@
     "requires": [],
     "optional": [],
     "dependencies": [],
-    "js": "character-life.js?v=1.26.11-fix6",
+    "js": "character-life.js?v=1.26.11-fix8",
     "author": "DesZiDesu, modified by frostmuted",
     "version": "1.26.11",
     "homePage": "https://github.com/frostmuted/character-life",

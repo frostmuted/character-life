@@ -959,9 +959,6 @@ body.character-life-open { overflow: hidden; }
 }
 
 /* v1.13.1: compact portrait gallery, single-portrait editor, and clean list header. */
-#character-life-overlay [data-cl-bulk-toggle] {
-    display: none !important;
-}
 #character-life-overlay .cl-manager[data-view="list"] .cl-manager-header {
     grid-template-columns: 42px minmax(0, 1fr) 42px !important;
 }
@@ -6074,3 +6071,32 @@ html[data-cl-layout="slash"] .mes_text.character-life-rendered:not([data-cl-inde
 html[data-cl-layout="slash"] .mes_text.character-life-rendered:not([data-cl-independent]) .cl-chat-header .cl-chat-rule { justify-self:start!important;margin-inline:0 auto!important; }
 html[data-cl-layout="slash"] .mes_text.character-life-rendered:not([data-cl-independent]) .cl-chat-header .cl-chat-meta { justify-content:flex-start!important; }
 html[data-cl-layout="hero"] .mes_text.character-life-rendered:not([data-cl-independent]) .cl-chat-header .cl-chat-header-core { grid-template-columns: minmax(0,1fr) !important; } html[data-cl-layout="hero"] .mes_text.character-life-rendered:not([data-cl-independent]) .cl-chat-header .cl-chat-portrait { max-width: none !important; justify-self: stretch !important; }
+
+/* fix8: horizontal settings buttons + multi-select delete */
+#character-life-settings .cl-settings-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#character-life-settings .cl-settings-actions .menu_button,
+#character-life-settings #character-life-lang-toggle {
+    display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; margin: 0; white-space: nowrap; writing-mode: horizontal-tb;
+}
+#character-life-overlay .cl-manager-toolbar { grid-template-columns: auto minmax(0, 1fr) auto auto !important; }
+#character-life-overlay [data-cl-bulk-toggle] { min-width: 44px; min-height: 40px; }
+#character-life-overlay .cl-bulk-controls .cl-bulk-delete { color: #ff8a8a; border-color: #a94a4a; justify-content: center; }
+@media (max-width: 760px) {
+    #character-life-overlay .cl-manager-toolbar { grid-template-columns: minmax(0, 1fr) 44px 44px !important; }
+    #character-life-overlay .cl-manager-toolbar > .cl-scope-tabs { grid-column: 1 / -1 !important; }
+    #character-life-overlay [data-cl-bulk-toggle] { grid-column: 2; width: 44px; padding: 8px; }
+    #character-life-overlay .cl-manager-toolbar > .cl-primary { grid-column: 3 !important; }
+    #character-life-overlay .cl-bulk-controls .cl-bulk-delete { grid-column: 1 / -1; }
+}
+#character-life-overlay.cl-bulk-mode .cl-npc-row { grid-template-columns: 22px 48px minmax(0, 1fr) !important; }
+@media (max-width: 760px) {
+    #character-life-overlay .cl-manager-toolbar > .cl-scope-tabs { grid-row: 1 !important; }
+    #character-life-overlay .cl-manager-toolbar > .cl-search { grid-row: 2 !important; grid-column: 1 !important; }
+    #character-life-overlay [data-cl-bulk-toggle], #character-life-overlay .cl-manager-toolbar > .cl-primary { grid-row: 2 !important; }
+    #character-life-overlay .cl-bulk-summary span { display: none; }
+    #character-life-overlay .cl-bulk-controls .cl-bulk-delete { grid-column: auto; order: -1; }
+    #character-life-overlay .cl-bulk-controls [data-cl-bulk-select-all] { order: -2; justify-content: center; }
+    #character-life-overlay .cl-bulk-controls [data-cl-bulk-cancel] { grid-column: 1 / -1; justify-content: center; }
+}
+#character-life-overlay .cl-manager-toolbar > .cl-search { box-sizing: border-box !important; min-width: 0 !important; }
