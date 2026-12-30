@@ -11670,7 +11670,7 @@ Never infer gender identity or exact age from appearance alone. For a saved NPC,
         const id = 'character-life-release-css';
         const existing = document.getElementById(id);
         const url = new URL('./character-life.css', import.meta.url);
-        url.searchParams.set('clv', CHARACTER_LIFE_BUNDLE_VERSION + '-fix5');
+        url.searchParams.set('clv', CHARACTER_LIFE_BUNDLE_VERSION + '-fix11');
         if (existing instanceof HTMLLinkElement && existing.href === url.href) return;
         existing?.remove();
         const link = document.createElement('link'); link.id = id; link.rel = 'stylesheet'; link.type = 'text/css'; link.href = url.href;
