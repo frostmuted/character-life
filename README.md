@@ -14,7 +14,7 @@ Still being tested. Please back up your data before use.
 
 License: MIT (see the LICENSE file)
 
-## 1.26.11
+## 1.26.11-fix9
 
 - Fixed: NPC cards in existing chats kept showing old names and details after the library was edited or a backup was imported.
 - Library changes to names, aliases and profile fields now appear in existing chats.

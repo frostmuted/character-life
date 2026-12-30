@@ -2153,6 +2153,13 @@ function scheduleDiagnosticUi(delay = 80) {
             if (!npc || !hasChat()) return npc;
             // Library edits show in old chats; only what a chat itself changed is kept.
             if (scope === 'chat') {
+                // A chat record still holding a short name takes the library's full name.
+                const owner = sourceForChatOverride(npc)?.npc;
+                const shortName = cleanText(npc.name, '', 120).toLocaleLowerCase();
+                if (owner && (owner.aliases || []).some(alias => alias.toLocaleLowerCase() === shortName)) {
+                    npc = { ...npc, name: owner.name, aliases: [...new Set([...(npc.aliases || []), ...owner.aliases])] };
+                    if (npc.original) npc.original = { ...npc.original, name: owner.name };
+                }
                 if (!npc.sourceId || !['global', 'character'].includes(npc.sourceScope)) return npc;
                 const source = getLibrary(npc.sourceScope).find(entry => entry.id === npc.sourceId);
                 if (!source) return npc;
