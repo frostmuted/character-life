@@ -2151,34 +2151,26 @@ function scheduleDiagnosticUi(delay = 80) {
 
         function chatAwareNpc(npc, scope) {
             if (!npc || !hasChat()) return npc;
-            // Portraits are author-owned presentation, not frozen story state.
-            // Linked AI overrides use the same live source as the Characters panel.
+            // Library edits show in old chats; only what a chat itself changed is kept.
             if (scope === 'chat') {
                 if (!npc.sourceId || !['global', 'character'].includes(npc.sourceScope)) return npc;
                 const source = getLibrary(npc.sourceScope).find(entry => entry.id === npc.sourceId);
-                return source ? { ...npc, forms: clone(source.forms), activeFormId: source.activeFormId } : npc;
+                if (!source) return npc;
+                const merged = { ...npc, forms: clone(source.forms), activeFormId: source.activeFormId };
+                if (!npc.original) return merged;
+                const now = npcProfileSnapshot(npc);
+                const before = npcProfileSnapshot(npc.original);
+                const latest = npcProfileSnapshot(source);
+                for (const field of Object.keys(now)) {
+                    if (field === 'forms' || field === 'activeFormId') continue;
+                    if (JSON.stringify(now[field]) === JSON.stringify(before[field])) merged[field] = latest[field];
+                }
+                return merged;
             }
             if (!['global', 'character'].includes(scope)) return npc;
             const state = ensureChatOriginals();
-            const key = `${scope}:${npc.id}`;
-            const original = state?.originalSources?.[key] || npcProfileSnapshot(npc, true);
-            const view = normalizeNpc({
-                ...clone(original),
-                forms: clone(npc.forms),
-                activeFormId: npc.activeFormId,
-                id: npc.id,
-                original: clone(original),
-                originalAt: npc.originalAt,
-                isDead: npc.isDead,
-                lifeStatus: npc.lifeStatus,
-                deathReason: npc.deathReason,
-                diedAt: npc.diedAt,
-                enabled: npc.enabled !== false,
-                mapVisible: npc.mapVisible !== false,
-                sourceScope: scope,
-                sourceId: npc.id,
-            });
-            return view || npc;
+            const original = state?.originalSources?.[`${scope}:${npc.id}`] || npcProfileSnapshot(npc, true);
+            return normalizeNpc({ ...clone(npc), original: clone(original) });
         }
 
         function getChatAwareLibrary(scope) {
@@ -3319,6 +3311,8 @@ function scheduleDiagnosticUi(delay = 80) {
                 if (block.classList.contains('cl-chat-thought')) block.style.setProperty('--cl-local-thought', palette.thought);
                 if (block.classList.contains('cl-chat-dialogue')) block.style.setProperty('--cl-local-dialogue', palette.dialogue);
                 void ensurePortraitPalette(npc, scope);
+                const label = block.querySelector('.cl-chat-label strong');
+                if (label) label.textContent = npc.name;
                 if (!header) continue;
                 const identity = block.querySelector('.cl-chat-identity');
                 const title = identity?.querySelector('.cl-chat-name, strong');
